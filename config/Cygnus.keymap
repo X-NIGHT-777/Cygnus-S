@@ -57,6 +57,8 @@
         compatible = "zmk,combos";
 
     // ---- 50音 ----
+    // ※あ・か・さ行（と濁音のが・ざ行）だけ う段=8番 / お段=20番 に変更。
+    //   た・な・は・ま・ら行・ぱ行・だ行は従来どおり う段=20番 / お段=32番。
     // ---- あ行 (5) ----
         combo_i {
             timeout-ms    = <50>;
@@ -66,7 +68,7 @@
         };
         combo_u {
             timeout-ms    = <50>;
-            key-positions = <5 20>;             // 5 + 20 → う
+            key-positions = <5 8>;              // 5 + 8 → う
             bindings      = <&kp N4>;
             layers        = <L_COFFEE>;
         };
@@ -78,7 +80,7 @@
         };
         combo_o {
             timeout-ms    = <50>;
-            key-positions = <5 32>;             // 5 + 32 → お
+            key-positions = <5 20>;             // 5 + 20 → お
             bindings      = <&kp N6>;
             layers        = <L_COFFEE>;
         };
@@ -92,7 +94,7 @@
         };
         combo_ku {
             timeout-ms    = <50>;
-            key-positions = <6 20>;             // 6 + 20 → く / 右Shift待機: きゅ
+            key-positions = <6 8>;              // 6 + 8 → く / 右Shift待機: きゅ
             bindings      = <&mm_kyu>;
             layers        = <L_COFFEE>;
         };
@@ -104,7 +106,7 @@
         };
         combo_ko {
             timeout-ms    = <50>;
-            key-positions = <6 32>;             // 6 + 32 → こ / 右Shift待機: きょ
+            key-positions = <6 20>;             // 6 + 20 → こ / 右Shift待機: きょ
             bindings      = <&mm_kyo>;
             layers        = <L_COFFEE>;
         };
@@ -118,7 +120,7 @@
         };
         combo_su {
             timeout-ms    = <50>;
-            key-positions = <7 20>;             // 7 + 20 → す / 右Shift待機: しゅ
+            key-positions = <7 8>;              // 7 + 8 → す / 右Shift待機: しゅ
             bindings      = <&mm_syu>;
             layers        = <L_COFFEE>;
         };
@@ -130,7 +132,7 @@
         };
         combo_so {
             timeout-ms    = <50>;
-            key-positions = <7 32>;             // 7 + 32 → そ / 右Shift待機: しょ
+            key-positions = <7 20>;             // 7 + 20 → そ / 右Shift待機: しょ
             bindings      = <&mm_syo>;
             layers        = <L_COFFEE>;
         };
@@ -295,6 +297,7 @@
 
     // ---- 濁点系：BACKSPACE (28) + 清音キー [+ 母音キー] ----
     // 母音キー: 40=い段(⏎) / 20=う段(、) / 41=え段(␣) / 32=お段(。)
+    //   ただし が行(6)・ざ行(7) のみ: 40=ぎ・じ / 8=ぐ・ず / 41=げ・ぜ / 20=ご・ぞ
 
     // ---- が行 (6) ----
         combo_ga {
@@ -311,7 +314,7 @@
         };
         combo_gu {
             timeout-ms    = <50>;
-            key-positions = <28 6 20>;          // 28 + 6 + 20 → ぐ / 右Shift待機: ぎゅ
+            key-positions = <28 6 8>;           // 28 + 6 + 8 → ぐ / 右Shift待機: ぎゅ
             bindings      = <&mm_gyu>;
             layers        = <L_COFFEE>;
         };
@@ -323,7 +326,7 @@
         };
         combo_go {
             timeout-ms    = <50>;
-            key-positions = <28 6 32>;          // 28 + 6 + 32 → ご / 右Shift待機: ぎょ
+            key-positions = <28 6 20>;          // 28 + 6 + 20 → ご / 右Shift待機: ぎょ
             bindings      = <&mm_gyo>;
             layers        = <L_COFFEE>;
         };
@@ -343,7 +346,7 @@
         };
         combo_zu {
             timeout-ms    = <50>;
-            key-positions = <28 7 20>;          // 28 + 7 + 20 → ず / 右Shift待機: じゅ
+            key-positions = <28 7 8>;           // 28 + 7 + 8 → ず / 右Shift待機: じゅ
             bindings      = <&mm_zyu>;
             layers        = <L_COFFEE>;
         };
@@ -355,7 +358,7 @@
         };
         combo_zo {
             timeout-ms    = <50>;
-            key-positions = <28 7 32>;          // 28 + 7 + 32 → ぞ / 右Shift待機: じょ
+            key-positions = <28 7 20>;          // 28 + 7 + 20 → ぞ / 右Shift待機: じょ
             bindings      = <&mm_zyo>;
             layers        = <L_COFFEE>;
         };
@@ -992,14 +995,15 @@
         };
 
     // ======================================================================
-    // E. 拗音(2): 行キー+20番(ゅ)/32番(ょ)のcombo用 → 既存の清音comboから呼ぶ
+    // E. 拗音(2): 行キー+母音キーのcombo用 → 既存の清音comboから呼ぶ
     //    右Shift(sticky)待機中は拗音、なければ元の清音(く・こ ほか)
+    //    ※か行・さ行は ゅ=8番 / ょ=20番、その他の行は ゅ=20番 / ょ=32番
     // ======================================================================
         mm_kyu: mm_kyu {
             compatible = "zmk,behavior-mod-morph";
             label = "MM_KYU";
             #binding-cells = <0>;
-            bindings = <&kp H>, <&yoon G SM_YU>;            // 6+20: く / 右Shift待機=きゅ
+            bindings = <&kp H>, <&yoon G SM_YU>;            // 6+8: く / 右Shift待機=きゅ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1007,7 +1011,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_KYO";
             #binding-cells = <0>;
-            bindings = <&kp B>, <&yoon G SM_YO>;            // 6+32: こ / 右Shift待機=きょ
+            bindings = <&kp B>, <&yoon G SM_YO>;            // 6+20: こ / 右Shift待機=きょ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1015,7 +1019,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_SYU";
             #binding-cells = <0>;
-            bindings = <&kp R>, <&yoon D SM_YU>;            // 7+20: す / 右Shift待機=しゅ
+            bindings = <&kp R>, <&yoon D SM_YU>;            // 7+8: す / 右Shift待機=しゅ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1023,7 +1027,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_SYO";
             #binding-cells = <0>;
-            bindings = <&kp C>, <&yoon D SM_YO>;            // 7+32: そ / 右Shift待機=しょ
+            bindings = <&kp C>, <&yoon D SM_YO>;            // 7+20: そ / 右Shift待機=しょ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1110,6 +1114,7 @@
     // ======================================================================
     // F. 濁音拗音: ⌫(28番)+行キー[+母音キー]のcombo用（が・ざ・だ行）
     //    右Shift(sticky)待機中は濁音拗音、なければ元の濁音
+    //    ※が行・ざ行は ゅ=8番 / ょ=20番、だ行は ゅ=20番 / ょ=32番
     // ======================================================================
         mm_gya: mm_gya {
             compatible = "zmk,behavior-mod-morph";
@@ -1123,7 +1128,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_GYU";
             #binding-cells = <0>;
-            bindings = <&dkt H>, <&yoon_dk G SM_YU>;        // 28+6+20: ぐ / 右Shift待機=ぎゅ
+            bindings = <&dkt H>, <&yoon_dk G SM_YU>;        // 28+6+8: ぐ / 右Shift待機=ぎゅ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1131,7 +1136,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_GYO";
             #binding-cells = <0>;
-            bindings = <&dkt B>, <&yoon_dk G SM_YO>;        // 28+6+32: ご / 右Shift待機=ぎょ
+            bindings = <&dkt B>, <&yoon_dk G SM_YO>;        // 28+6+20: ご / 右Shift待機=ぎょ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1147,7 +1152,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_ZYU";
             #binding-cells = <0>;
-            bindings = <&dkt R>, <&yoon_dk D SM_YU>;        // 28+7+20: ず / 右Shift待機=じゅ
+            bindings = <&dkt R>, <&yoon_dk D SM_YU>;        // 28+7+8: ず / 右Shift待機=じゅ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1155,7 +1160,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_ZYO";
             #binding-cells = <0>;
-            bindings = <&dkt C>, <&yoon_dk D SM_YO>;        // 28+7+32: ぞ / 右Shift待機=じょ
+            bindings = <&dkt C>, <&yoon_dk D SM_YO>;        // 28+7+20: ぞ / 右Shift待機=じょ
             mods = <(MOD_RSFT)>;
         };
 
