@@ -57,33 +57,34 @@
         compatible = "zmk,combos";
 
     // ---- 50音 ----
-    // 行キー: あ=5 / か=6 / さ=7 / た=17 / な=18 / は=19 / ま=29 / や=30 / ら=31 / ん=16
-    // 母音キー: い段=40番 / え段=41番（全行共通）
-    //   う段 = 行キーの右隣 / お段 = 行キーの右斜め下（上段・中段の行）
-    //   下段（ま・や・ら行）は右斜め下のキーがないため、う段 = 右斜め上 / お段 = 右隣
-    //   例: つ=17+18 / と=17+30 / む=29+18 / も=29+30
-    // ---- あ行 (5) ----
+    // 行キー: あ=5 / か=6 / さ=7 / た=17 / な=18 / は=19 / ま=29 / や=30 / ら=31 / ん=20
+    // 母音キー: い段=41番 / え段=40番（全行共通）
+    //   う段 = 行キーの左隣 / お段 = 行キーの左斜め下（か・さ・た・な・は行）
+    //   ま・や・ら行（下段）は左斜め下のキーがないため、う段 = 左斜め上 / お段 = 左隣
+    //   あ行は左隣のキーがないため、一番左の列のキーを使用: う段 = 16 / お段 = 28
+    //   例: つ=17+16 / と=17+28 / む=29+16 / も=29+28 / う=5+16 / お=5+28
+    // ---- あ行 (5) ※左隣なし: 一番左の列 う=16 / お=28 ----
         combo_i {
             timeout-ms    = <50>;
-            key-positions = <5 40>;             // 5 + 40 → い
+            key-positions = <5 41>;             // 5 + 41 → い
             bindings      = <&kp E>;
             layers        = <L_COFFEE>;
         };
         combo_u {
             timeout-ms    = <50>;
-            key-positions = <5 6>;              // 5 + 6 → う
+            key-positions = <5 16>;              // 5 + 16 → う
             bindings      = <&kp N4>;
             layers        = <L_COFFEE>;
         };
         combo_e {
             timeout-ms    = <50>;
-            key-positions = <5 41>;             // 5 + 41 → え
+            key-positions = <5 40>;             // 5 + 40 → え
             bindings      = <&kp N5>;
             layers        = <L_COFFEE>;
         };
         combo_o {
             timeout-ms    = <50>;
-            key-positions = <5 18>;             // 5 + 18 → お
+            key-positions = <5 28>;             // 5 + 28 → お
             bindings      = <&kp N6>;
             layers        = <L_COFFEE>;
         };
@@ -91,25 +92,25 @@
     // ---- か行 (6) ----
         combo_ki {
             timeout-ms    = <50>;
-            key-positions = <6 40>;             // 6 + 40 → き
+            key-positions = <6 41>;             // 6 + 41 → き
             bindings      = <&kp G>;
             layers        = <L_COFFEE>;
         };
         combo_ku {
             timeout-ms    = <50>;
-            key-positions = <6 7>;              // 6 + 7 → く / 右Shift待機: きゅ
+            key-positions = <6 5>;              // 6 + 5 → く / 右Shift待機: きゅ
             bindings      = <&mm_kyu>;
             layers        = <L_COFFEE>;
         };
         combo_ke {
             timeout-ms    = <50>;
-            key-positions = <6 41>;             // 6 + 41 → け
+            key-positions = <6 40>;             // 6 + 40 → け
             bindings      = <&kp SQT>;
             layers        = <L_COFFEE>;
         };
         combo_ko {
             timeout-ms    = <50>;
-            key-positions = <6 19>;             // 6 + 19 → こ / 右Shift待機: きょ
+            key-positions = <6 17>;             // 6 + 17 → こ / 右Shift待機: きょ
             bindings      = <&mm_kyo>;
             layers        = <L_COFFEE>;
         };
@@ -117,25 +118,25 @@
     // ---- さ行 (7) ----
         combo_shi {
             timeout-ms    = <50>;
-            key-positions = <7 40>;             // 7 + 40 → し
+            key-positions = <7 41>;             // 7 + 41 → し
             bindings      = <&kp D>;
             layers        = <L_COFFEE>;
         };
         combo_su {
             timeout-ms    = <50>;
-            key-positions = <7 8>;              // 7 + 8 → す / 右Shift待機: しゅ
+            key-positions = <7 6>;              // 7 + 6 → す / 右Shift待機: しゅ
             bindings      = <&mm_syu>;
             layers        = <L_COFFEE>;
         };
         combo_se {
             timeout-ms    = <50>;
-            key-positions = <7 41>;             // 7 + 41 → せ
+            key-positions = <7 40>;             // 7 + 40 → せ
             bindings      = <&kp P>;
             layers        = <L_COFFEE>;
         };
         combo_so {
             timeout-ms    = <50>;
-            key-positions = <7 20>;             // 7 + 20 → そ / 右Shift待機: しょ
+            key-positions = <7 18>;             // 7 + 18 → そ / 右Shift待機: しょ
             bindings      = <&mm_syo>;
             layers        = <L_COFFEE>;
         };
@@ -143,25 +144,25 @@
     // ---- た行 (17) ----
         combo_chi {
             timeout-ms    = <50>;
-            key-positions = <17 40>;            // 17 + 40 → ち
+            key-positions = <17 41>;            // 17 + 41 → ち
             bindings      = <&kp A>;
             layers        = <L_COFFEE>;
         };
         combo_tsu {
             timeout-ms    = <50>;
-            key-positions = <17 18>;            // 17 + 18 → つ / 右Shift待機: ちゅ
+            key-positions = <17 16>;            // 17 + 16 → つ / 右Shift待機: ちゅ
             bindings      = <&mm_tyu>;
             layers        = <L_COFFEE>;
         };
         combo_te {
             timeout-ms    = <50>;
-            key-positions = <17 41>;            // 17 + 41 → て
+            key-positions = <17 40>;            // 17 + 40 → て
             bindings      = <&kp W>;
             layers        = <L_COFFEE>;
         };
         combo_to {
             timeout-ms    = <50>;
-            key-positions = <17 30>;            // 17 + 30 → と / 右Shift待機: ちょ
+            key-positions = <17 28>;            // 17 + 28 → と / 右Shift待機: ちょ
             bindings      = <&mm_tyo>;
             layers        = <L_COFFEE>;
         };
@@ -169,25 +170,25 @@
     // ---- な行 (18) ----
         combo_ni {
             timeout-ms    = <50>;
-            key-positions = <18 40>;            // 18 + 40 → に
+            key-positions = <18 41>;            // 18 + 41 → に
             bindings      = <&kp I>;
             layers        = <L_COFFEE>;
         };
         combo_nu {
             timeout-ms    = <50>;
-            key-positions = <18 19>;            // 18 + 19 → ぬ / 右Shift待機: にゅ
+            key-positions = <18 17>;            // 18 + 17 → ぬ / 右Shift待機: にゅ
             bindings      = <&mm_nyu>;
             layers        = <L_COFFEE>;
         };
         combo_ne {
             timeout-ms    = <50>;
-            key-positions = <18 41>;            // 18 + 41 → ね
+            key-positions = <18 40>;            // 18 + 40 → ね
             bindings      = <&kp COMMA>;
             layers        = <L_COFFEE>;
         };
         combo_no {
             timeout-ms    = <50>;
-            key-positions = <18 31>;            // 18 + 31 → の / 右Shift待機: にょ
+            key-positions = <18 29>;            // 18 + 29 → の / 右Shift待機: にょ
             bindings      = <&mm_nyo>;
             layers        = <L_COFFEE>;
         };
@@ -195,142 +196,142 @@
     // ---- は行 (19) ----
         combo_hi {
             timeout-ms    = <50>;
-            key-positions = <19 40>;            // 19 + 40 → ひ
+            key-positions = <19 41>;            // 19 + 41 → ひ
             bindings      = <&kp V>;
             layers        = <L_COFFEE>;
         };
         combo_fu {
             timeout-ms    = <50>;
-            key-positions = <19 20>;            // 19 + 20 → ふ / 右Shift待機: ひゅ
+            key-positions = <19 18>;            // 19 + 18 → ふ / 右Shift待機: ひゅ
             bindings      = <&mm_hyu>;
             layers        = <L_COFFEE>;
         };
         combo_he {
             timeout-ms    = <50>;
-            key-positions = <19 41>;            // 19 + 41 → へ
+            key-positions = <19 40>;            // 19 + 40 → へ
             bindings      = <&kp EQUAL>;
             layers        = <L_COFFEE>;
         };
         combo_ho {
             timeout-ms    = <50>;
-            key-positions = <19 32>;            // 19 + 32 → ほ / 右Shift待機: ひょ
+            key-positions = <19 30>;            // 19 + 30 → ほ / 右Shift待機: ひょ
             bindings      = <&mm_hyo>;
             layers        = <L_COFFEE>;
         };
 
-    // ---- ま行 (29) ※下段: う=右斜め上 / お=右隣 ----
+    // ---- ま行 (29) ※下段: う=左斜め上 / お=左隣 ----
         combo_mi {
             timeout-ms    = <50>;
-            key-positions = <29 40>;            // 29 + 40 → み
+            key-positions = <29 41>;            // 29 + 41 → み
             bindings      = <&kp N>;
             layers        = <L_COFFEE>;
         };
         combo_mu {
             timeout-ms    = <50>;
-            key-positions = <29 18>;            // 29 + 18 → む / 右Shift待機: みゅ
+            key-positions = <29 16>;            // 29 + 16 → む / 右Shift待機: みゅ
             bindings      = <&mm_myu>;
             layers        = <L_COFFEE>;
         };
         combo_me {
             timeout-ms    = <50>;
-            key-positions = <29 41>;            // 29 + 41 → め
+            key-positions = <29 40>;            // 29 + 40 → め
             bindings      = <&kp SLASH>;
             layers        = <L_COFFEE>;
         };
         combo_mo {
             timeout-ms    = <50>;
-            key-positions = <29 30>;            // 29 + 30 → も / 右Shift待機: みょ
+            key-positions = <29 28>;            // 29 + 28 → も / 右Shift待機: みょ
             bindings      = <&mm_myo>;
             layers        = <L_COFFEE>;
         };
 
-    // ---- や行 (30) ※下段: う=右斜め上 / お=右隣 ----
+    // ---- や行 (30) ※下段: う=左斜め上 / お=左隣 ----
         combo_yu {
             timeout-ms    = <50>;
-            key-positions = <30 19>;            // 30 + 19 → ゆ
+            key-positions = <30 17>;            // 30 + 17 → ゆ
             bindings      = <&kp N8>;
             layers        = <L_COFFEE>;
         };
         combo_yo {
             timeout-ms    = <50>;
-            key-positions = <30 31>;            // 30 + 31 → よ
+            key-positions = <30 29>;            // 30 + 29 → よ
             bindings      = <&kp N9>;
             layers        = <L_COFFEE>;
         };
 
-    // ---- ら行 (31) ※下段: う=右斜め上 / お=右隣 ----
+    // ---- ら行 (31) ※下段: う=左斜め上 / お=左隣 ----
         combo_ri {
             timeout-ms    = <50>;
-            key-positions = <31 40>;            // 31 + 40 → り
+            key-positions = <31 41>;            // 31 + 41 → り
             bindings      = <&kp L>;
             layers        = <L_COFFEE>;
         };
         combo_ru {
             timeout-ms    = <50>;
-            key-positions = <31 20>;            // 31 + 20 → る / 右Shift待機: りゅ
+            key-positions = <31 18>;            // 31 + 18 → る / 右Shift待機: りゅ
             bindings      = <&mm_ryu>;
             layers        = <L_COFFEE>;
         };
         combo_re {
             timeout-ms    = <50>;
-            key-positions = <31 41>;            // 31 + 41 → れ
+            key-positions = <31 40>;            // 31 + 40 → れ
             bindings      = <&kp SEMICOLON>;
             layers        = <L_COFFEE>;
         };
         combo_ro {
             timeout-ms    = <50>;
-            key-positions = <31 32>;            // 31 + 32 → ろ / 右Shift待機: りょ
+            key-positions = <31 30>;            // 31 + 30 → ろ / 右Shift待機: りょ
             bindings      = <&mm_ryo>;
             layers        = <L_COFFEE>;
         };
 
-    // ---- わ行：ん(16) ----
+    // ---- わ行：ん(20) ----
         combo_wa {
             timeout-ms    = <50>;
-            key-positions = <16 40>;            // 16 + 40 → わ
+            key-positions = <20 41>;            // 20 + 41 → わ
             bindings      = <&kp N0>;
             layers        = <L_COFFEE>;
         };
         combo_wo {
             timeout-ms    = <50>;
-            key-positions = <16 41>;            // 16 + 41 → を
+            key-positions = <20 40>;            // 20 + 40 → を
             bindings      = <&kp RS(N0)>;
             layers        = <L_COFFEE>;
         };
 
-    // ---- 濁点系：ん(16) + 清音キー [+ 母音キー] ----
-    // 母音キー: い段=40 / え段=41 / う段・お段は清音comboと同じ位置
-    //   が行: ぐ=6+7 / ご=6+19   ざ行: ず=7+8 / ぞ=7+20   だ行: づ=17+18 / ど=17+30
-    //   ば行: ぶ=19+20 / ぼ=19+32
+    // ---- 濁点系：ん(20) + 清音キー [+ 母音キー] ----
+    // 母音キー: い段=41 / え段=40 / う段・お段は清音comboと同じ位置
+    //   が行: ぐ=6+5 / ご=6+17   ざ行: ず=7+6 / ぞ=7+18   だ行: づ=17+16 / ど=17+28
+    //   ば行: ぶ=19+18 / ぼ=19+30
 
     // ---- が行 (6) ----
         combo_ga {
             timeout-ms    = <50>;
-            key-positions = <16 6>;             // 16 + 6 → が / 右Shift待機: ぎゃ
+            key-positions = <20 6>;             // 20 + 6 → が / 右Shift待機: ぎゃ
             bindings      = <&mm_gya>;
             layers        = <L_COFFEE>;
         };
         combo_gi {
             timeout-ms    = <50>;
-            key-positions = <16 6 40>;          // 16 + 6 + 40 → ぎ
+            key-positions = <20 6 41>;          // 20 + 6 + 41 → ぎ
             bindings      = <&dkt G>;
             layers        = <L_COFFEE>;
         };
         combo_gu {
             timeout-ms    = <50>;
-            key-positions = <16 6 7>;           // 16 + 6 + 7 → ぐ / 右Shift待機: ぎゅ
+            key-positions = <20 6 5>;           // 20 + 6 + 5 → ぐ / 右Shift待機: ぎゅ
             bindings      = <&mm_gyu>;
             layers        = <L_COFFEE>;
         };
         combo_ge {
             timeout-ms    = <50>;
-            key-positions = <16 6 41>;          // 16 + 6 + 41 → げ
+            key-positions = <20 6 40>;          // 20 + 6 + 40 → げ
             bindings      = <&dkt SQT>;
             layers        = <L_COFFEE>;
         };
         combo_go {
             timeout-ms    = <50>;
-            key-positions = <16 6 19>;          // 16 + 6 + 19 → ご / 右Shift待機: ぎょ
+            key-positions = <20 6 17>;          // 20 + 6 + 17 → ご / 右Shift待機: ぎょ
             bindings      = <&mm_gyo>;
             layers        = <L_COFFEE>;
         };
@@ -338,31 +339,31 @@
     // ---- ざ行 (7) ----
         combo_za {
             timeout-ms    = <50>;
-            key-positions = <16 7>;             // 16 + 7 → ざ / 右Shift待機: じゃ
+            key-positions = <20 7>;             // 20 + 7 → ざ / 右Shift待機: じゃ
             bindings      = <&mm_zya>;
             layers        = <L_COFFEE>;
         };
         combo_ji {
             timeout-ms    = <50>;
-            key-positions = <16 7 40>;          // 16 + 7 + 40 → じ
+            key-positions = <20 7 41>;          // 20 + 7 + 41 → じ
             bindings      = <&dkt D>;
             layers        = <L_COFFEE>;
         };
         combo_zu {
             timeout-ms    = <50>;
-            key-positions = <16 7 8>;           // 16 + 7 + 8 → ず / 右Shift待機: じゅ
+            key-positions = <20 7 6>;           // 20 + 7 + 6 → ず / 右Shift待機: じゅ
             bindings      = <&mm_zyu>;
             layers        = <L_COFFEE>;
         };
         combo_ze {
             timeout-ms    = <50>;
-            key-positions = <16 7 41>;          // 16 + 7 + 41 → ぜ
+            key-positions = <20 7 40>;          // 20 + 7 + 40 → ぜ
             bindings      = <&dkt P>;
             layers        = <L_COFFEE>;
         };
         combo_zo {
             timeout-ms    = <50>;
-            key-positions = <16 7 20>;          // 16 + 7 + 20 → ぞ / 右Shift待機: じょ
+            key-positions = <20 7 18>;          // 20 + 7 + 18 → ぞ / 右Shift待機: じょ
             bindings      = <&mm_zyo>;
             layers        = <L_COFFEE>;
         };
@@ -370,31 +371,31 @@
     // ---- だ行 (17) ----
         combo_da {
             timeout-ms    = <50>;
-            key-positions = <16 17>;            // 16 + 17 → だ / 右Shift待機: ぢゃ
+            key-positions = <20 17>;            // 20 + 17 → だ / 右Shift待機: ぢゃ
             bindings      = <&mm_dya>;
             layers        = <L_COFFEE>;
         };
         combo_di {
             timeout-ms    = <50>;
-            key-positions = <16 17 40>;         // 16 + 17 + 40 → ぢ
+            key-positions = <20 17 41>;         // 20 + 17 + 41 → ぢ
             bindings      = <&dkt A>;
             layers        = <L_COFFEE>;
         };
         combo_du {
             timeout-ms    = <50>;
-            key-positions = <16 17 18>;         // 16 + 17 + 18 → づ / 右Shift待機: ぢゅ
+            key-positions = <20 17 16>;         // 20 + 17 + 16 → づ / 右Shift待機: ぢゅ
             bindings      = <&mm_dyu>;
             layers        = <L_COFFEE>;
         };
         combo_de {
             timeout-ms    = <50>;
-            key-positions = <16 17 41>;         // 16 + 17 + 41 → で
+            key-positions = <20 17 40>;         // 20 + 17 + 40 → で
             bindings      = <&dkt W>;
             layers        = <L_COFFEE>;
         };
         combo_do {
             timeout-ms    = <50>;
-            key-positions = <16 17 30>;         // 16 + 17 + 30 → ど / 右Shift待機: ぢょ
+            key-positions = <20 17 28>;         // 20 + 17 + 28 → ど / 右Shift待機: ぢょ
             bindings      = <&mm_dyo>;
             layers        = <L_COFFEE>;
         };
@@ -402,31 +403,31 @@
     // ---- ば行・ぱ行 (19) ※右Ctrl(sticky)を先に押すとぱ行 ----
         combo_ba {
             timeout-ms    = <50>;
-            key-positions = <16 19>;            // 16 + 19 → ば / 右Ctrl待機: ぱ
+            key-positions = <20 19>;            // 20 + 19 → ば / 右Ctrl待機: ぱ
             bindings      = <&mm_ba>;
             layers        = <L_COFFEE>;
         };
         combo_bi {
             timeout-ms    = <50>;
-            key-positions = <16 19 40>;         // 16 + 19 + 40 → び / 右Ctrl待機: ぴ
+            key-positions = <20 19 41>;         // 20 + 19 + 41 → び / 右Ctrl待機: ぴ
             bindings      = <&mm_bi>;
             layers        = <L_COFFEE>;
         };
         combo_bu {
             timeout-ms    = <50>;
-            key-positions = <16 19 20>;         // 16 + 19 + 20 → ぶ / 右Ctrl待機: ぷ
+            key-positions = <20 19 18>;         // 20 + 19 + 18 → ぶ / 右Ctrl待機: ぷ
             bindings      = <&mm_bu>;
             layers        = <L_COFFEE>;
         };
         combo_be {
             timeout-ms    = <50>;
-            key-positions = <16 19 41>;         // 16 + 19 + 41 → べ / 右Ctrl待機: ぺ
+            key-positions = <20 19 40>;         // 20 + 19 + 40 → べ / 右Ctrl待機: ぺ
             bindings      = <&mm_be>;
             layers        = <L_COFFEE>;
         };
         combo_bo {
             timeout-ms    = <50>;
-            key-positions = <16 19 32>;         // 16 + 19 + 32 → ぼ / 右Ctrl待機: ぽ
+            key-positions = <20 19 30>;         // 20 + 19 + 30 → ぼ / 右Ctrl待機: ぽ
             bindings      = <&mm_bo>;
             layers        = <L_COFFEE>;
         };
@@ -434,41 +435,41 @@
     // ---- 濁点・半濁点：LSHFT (9) ----
         combo_dakuten {
             timeout-ms    = <50>;
-            key-positions = <9 40>;             // 9 + 40 → ゛
+            key-positions = <9 41>;             // 9 + 41 → ゛
             bindings      = <&kp LEFT_BRACKET>;
             layers        = <L_COFFEE>;
         };
         combo_handakuten {
             timeout-ms    = <50>;
-            key-positions = <9 41>;             // 9 + 41 → ゜
+            key-positions = <9 40>;             // 9 + 40 → ゜
             bindings      = <&kp RIGHT_BRACKET>;
             layers        = <L_COFFEE>;
         };
 
-    // ---- 「 」：、(20) ----
+    // ---- 「 」：、(16) ----
         combo_kagi_open {
             timeout-ms    = <50>;
-            key-positions = <20 40>;            // 20 + 40 → 「
+            key-positions = <16 41>;            // 16 + 41 → 「
             bindings      = <&kp RS(RBKT)>;
             layers        = <L_COFFEE>;
         };
         combo_kagi_close {
             timeout-ms    = <50>;
-            key-positions = <20 41>;            // 20 + 41 → 」
+            key-positions = <16 40>;            // 16 + 40 → 」
             bindings      = <&kp RS(NUHS)>;
             layers        = <L_COFFEE>;
         };
 
-        // ---- （ ）：。(32) ----
+        // ---- （ ）：。(28) ----
         combo_paren_open {
             timeout-ms    = <50>;
-            key-positions = <32 40>;            // 32 + 40 → （
+            key-positions = <28 41>;            // 28 + 41 → （
             bindings      = <&paren_open>;
             layers        = <L_COFFEE>;
         };
         combo_paren_close {
             timeout-ms    = <50>;
-            key-positions = <32 41>;            // 32 + 41 → ）
+            key-positions = <28 40>;            // 28 + 40 → ）
             bindings      = <&paren_close>;
             layers        = <L_COFFEE>;
         };
@@ -476,56 +477,56 @@
     // ---- ～ ＝：ー (8) ----
         combo_tilde {
             timeout-ms    = <50>;
-            key-positions = <8 40>;             // 8 + 40 → ～
+            key-positions = <8 41>;             // 8 + 41 → ～
             bindings      = <&tilde>;
             layers        = <L_COFFEE>;
         };
         combo_equal {
             timeout-ms    = <50>;
-            key-positions = <8 41>;             // 8 + 41 → ＝
+            key-positions = <8 40>;             // 8 + 40 → ＝
             bindings      = <&equal_full>;
             layers        = <L_COFFEE>;
         };
 
-    // ---- ！･？：ん(16) ----
+    // ---- ！･？：ん(20) ----
         combo_exclam {
             timeout-ms    = <50>;
-            key-positions = <16 20>;            // 16 + 20 → ！（全角英数経由）
+            key-positions = <20 16>;            // 20 + 16 → ！（全角英数経由）
             bindings      = <&exclam_full>;
             layers        = <L_COFFEE>;
         };
         combo_question {
             timeout-ms    = <50>;
-            key-positions = <16 32>;            // 16 + 32 → ？（全角英数経由）
+            key-positions = <20 28>;            // 20 + 28 → ？（全角英数経由）
             bindings      = <&question_full>;
             layers        = <L_COFFEE>;
         };
 
-    // ---- ←･→･↑･↓ = BACKSPACE (28) ----
+    // ---- ←･→･↑･↓ = BACKSPACE (32) ----
     // 右Ctrl/右Shift/右Alt(sticky)を先に押すと、behaviors側(A)のmm_*でコマンド系に切替
         combo_cursor_left {
             timeout-ms    = <50>;
-            key-positions = <28 40>;            // 28 + 40 → ← (長押し: Home) / 右Ctrl待機: Ctrl+C ほか
+            key-positions = <32 41>;            // 32 + 41 → ← (長押し: Home) / 右Ctrl待機: Ctrl+C ほか
             bindings      = <&mm_cursor_left>;
-            layers        = <L_COFFEE L_QWERTY_RIGHT L_QWERTY_LEFT L_NUMBER L_TRACKBALL>;
+            layers        = <L_COFFEE L_TRACKBALL>;
         };
         combo_cursor_right {
             timeout-ms    = <50>;
-            key-positions = <28 41>;            // 28 + 41 → → (長押し: End) / 右Ctrl待機: Ctrl+V ほか
+            key-positions = <32 40>;            // 32 + 40 → → (長押し: End) / 右Ctrl待機: Ctrl+V ほか
             bindings      = <&mm_cursor_right>;
-            layers        = <L_COFFEE L_QWERTY_RIGHT L_QWERTY_LEFT L_NUMBER L_TRACKBALL>;
+            layers        = <L_COFFEE L_TRACKBALL>;
         };
         combo_cursor_up {
             timeout-ms    = <50>;
-            key-positions = <28 20>;            // 28 + 20 → ↑ (長押し: Ctrl+Z) / 右Ctrl待機: Ctrl+X ほか
+            key-positions = <32 16>;            // 32 + 16 → ↑ (長押し: Ctrl+Z) / 右Ctrl待機: Ctrl+X ほか
             bindings      = <&mm_cursor_up>;
-            layers        = <L_COFFEE L_QWERTY_RIGHT L_QWERTY_LEFT L_NUMBER L_TRACKBALL>;
+            layers        = <L_COFFEE L_TRACKBALL>;
         };
         combo_cursor_down {
             timeout-ms    = <50>;
-            key-positions = <28 32>;            // 28 + 32 → ↓ (長押し: Ctrl+A) / 右Ctrl待機: Win+V ほか
+            key-positions = <32 28>;            // 32 + 28 → ↓ (長押し: Ctrl+A) / 右Ctrl待機: Win+V ほか
             bindings      = <&mm_cursor_down>;
-            layers        = <L_COFFEE L_QWERTY_RIGHT L_QWERTY_LEFT L_NUMBER L_TRACKBALL>;
+            layers        = <L_COFFEE L_TRACKBALL>;
         };
 
     };
@@ -760,7 +761,7 @@
         };
 
     // ======================================================================
-    // A. combo(28+各キー)用: 右Ctrl/右Shift/右Alt(sticky)待機中にコマンド系へ切替
+    // A. combo(32+各キー)用: 右Ctrl/右Shift/右Alt(sticky)待機中にコマンド系へ切替
     //    判定順: 右Ctrl待機 → コピペ系 / 右Shift待機 → Shift+カーソル(範囲選択) / 右Alt待機 → Win+Tab・Win+D・Ctrl+F / なし → カーソル系
     //    命名: 外側(comboから呼ぶ入口)=機能名 mm_cursor_* / 内側=判定する修飾キー mm_rs_*(右Shift)・mm_ra_*(右Alt)
     // ======================================================================
@@ -770,7 +771,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_CURSOR_LEFT";
             #binding-cells = <0>;
-            bindings = <&mm_rs_left>, <&kp C>;              // 40: 右Ctrl待機=Ctrl+C / それ以外は内側へ
+            bindings = <&mm_rs_left>, <&kp C>;              // 41: 右Ctrl待機=Ctrl+C / それ以外は内側へ
             mods = <(MOD_RCTL)>;
             keep-mods = <(MOD_RCTL)>;                       // 右Ctrlを残す
         };
@@ -779,7 +780,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_CURSOR_RIGHT";
             #binding-cells = <0>;
-            bindings = <&mm_rs_right>, <&kp V>;             // 41: 右Ctrl待機=Ctrl+V / それ以外は内側へ
+            bindings = <&mm_rs_right>, <&kp V>;             // 40: 右Ctrl待機=Ctrl+V / それ以外は内側へ
             mods = <(MOD_RCTL)>;
             keep-mods = <(MOD_RCTL)>;
         };
@@ -788,7 +789,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_CURSOR_UP";
             #binding-cells = <0>;
-            bindings = <&mm_rs_up>, <&kp X>;                // 20: 右Ctrl待機=Ctrl+X / それ以外は内側へ
+            bindings = <&mm_rs_up>, <&kp X>;                // 16: 右Ctrl待機=Ctrl+X / それ以外は内側へ
             mods = <(MOD_RCTL)>;
             keep-mods = <(MOD_RCTL)>;
         };
@@ -797,7 +798,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_CURSOR_DOWN";
             #binding-cells = <0>;
-            bindings = <&mm_rs_down>, <&kp RG(V)>;          // 32: 右Ctrl待機=Win+V / それ以外は内側へ
+            bindings = <&mm_rs_down>, <&kp RG(V)>;          // 28: 右Ctrl待機=Win+V / それ以外は内側へ
             mods = <(MOD_RCTL)>;                            // keep-modsなし → 右Ctrlを外してWin+Vだけ出す
         };
 
@@ -806,7 +807,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_RS_LEFT";
             #binding-cells = <0>;
-            bindings = <&mm_ra_left>, <&kp LEFT>;           // 40: 右Shift待機=Shift+← / それ以外は内側2へ
+            bindings = <&mm_ra_left>, <&kp LEFT>;           // 41: 右Shift待機=Shift+← / それ以外は内側2へ
             mods = <(MOD_RSFT)>;
             keep-mods = <(MOD_RSFT)>;                       // 右Shiftを残す → Shift+LEFT
         };
@@ -815,7 +816,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_RS_RIGHT";
             #binding-cells = <0>;
-            bindings = <&mm_ra_right>, <&kp RIGHT>;         // 41: 右Shift待機=Shift+→ / それ以外は内側2へ
+            bindings = <&mm_ra_right>, <&kp RIGHT>;         // 40: 右Shift待機=Shift+→ / それ以外は内側2へ
             mods = <(MOD_RSFT)>;
             keep-mods = <(MOD_RSFT)>;
         };
@@ -824,7 +825,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_RS_UP";
             #binding-cells = <0>;
-            bindings = <&mm_ra_up>, <&kp UP>;               // 20: 右Shift待機=Shift+↑ / それ以外は内側2へ
+            bindings = <&mm_ra_up>, <&kp UP>;               // 16: 右Shift待機=Shift+↑ / それ以外は内側2へ
             mods = <(MOD_RSFT)>;
             keep-mods = <(MOD_RSFT)>;
         };
@@ -833,7 +834,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_RS_DOWN";
             #binding-cells = <0>;
-            bindings = <&mm_ra_down>, <&kp DOWN>;           // 32: 右Shift待機=Shift+↓ / それ以外は内側2へ
+            bindings = <&mm_ra_down>, <&kp DOWN>;           // 28: 右Shift待機=Shift+↓ / それ以外は内側2へ
             mods = <(MOD_RSFT)>;
             keep-mods = <(MOD_RSFT)>;
         };
@@ -843,7 +844,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_RA_LEFT";
             #binding-cells = <0>;
-            bindings = <&mt HOME LEFT>, <&kp RC(F)>;        // 40: ← (長押しHome) / 右Alt待機=🟦暫定 Ctrl+F
+            bindings = <&mt HOME LEFT>, <&kp RC(F)>;        // 41: ← (長押しHome) / 右Alt待機=🟦暫定 Ctrl+F
             mods = <(MOD_RALT)>;                            // keep-modsなし → 右Altを外してCtrl+Fだけ出す
         };
 
@@ -851,7 +852,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_RA_RIGHT";
             #binding-cells = <0>;
-            bindings = <&mt END RIGHT>, <&kp RC(F)>;        // 41: → (長押しEnd) / 右Alt待機=🟦暫定 Ctrl+F
+            bindings = <&mt END RIGHT>, <&kp RC(F)>;        // 40: → (長押しEnd) / 右Alt待機=🟦暫定 Ctrl+F
             mods = <(MOD_RALT)>;
         };
 
@@ -859,7 +860,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_RA_UP";
             #binding-cells = <0>;
-            bindings = <&mt RC(Z) UP>, <&kp RG(TAB)>;       // 20: ↑ (長押しCtrl+Z) / 右Alt待機=Win+Tab
+            bindings = <&mt RC(Z) UP>, <&kp RG(TAB)>;       // 16: ↑ (長押しCtrl+Z) / 右Alt待機=Win+Tab
             mods = <(MOD_RALT)>;                            // keep-modsなし → 右Altを外してWin+Tabだけ出す
         };
 
@@ -867,21 +868,21 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_RA_DOWN";
             #binding-cells = <0>;
-            bindings = <&mt RC(A) DOWN>, <&kp RG(D)>;       // 32: ↓ (長押しCtrl+A) / 右Alt待機=Win+D
+            bindings = <&mt RC(A) DOWN>, <&kp RG(D)>;       // 28: ↓ (長押しCtrl+A) / 右Alt待機=Win+D
             mods = <(MOD_RALT)>;                            // keep-modsなし → 右Altを外してWin+Dだけ出す
         };
 
     // ======================================================================
-    // B. 単独キー(28・40・41番)用: 右Ctrl/右Shift/右Alt(sticky)待機中に出力を切替
+    // B. 単独キー(32・41・40番)用: 右Ctrl/右Shift/右Alt(sticky)待機中に出力を切替
     //    命名: 入口(キーマップから呼ぶ)=機能名 mm_bs・mm_enter・mm_space / 内側=判定する修飾キー
     // ======================================================================
 
-    // ---- 28番: 右Ctrl待機=Tab / 右Shift・右Alt待機=Ctrl+F / それ以外はBackspace ----
+    // ---- 32番: 右Ctrl待機=Tab / 右Shift・右Alt待機=Ctrl+F / それ以外はBackspace ----
         mm_bs: mm_bs {
             compatible = "zmk,behavior-mod-morph";
             label = "MM_BS";
             #binding-cells = <0>;
-            bindings = <&mm_bs_in>, <&kp TAB>;              // 28: 右Ctrl待機=Tab / それ以外は内側へ
+            bindings = <&mm_bs_in>, <&kp TAB>;              // 32: 右Ctrl待機=Tab / それ以外は内側へ
             mods = <(MOD_RCTL)>;                            // keep-modsなし → 右Ctrlを外してTabだけ出す
         };
 
@@ -889,16 +890,16 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_BS_IN";
             #binding-cells = <0>;
-            bindings = <&kp BACKSPACE>, <&kp RC(F)>;        // 28: BS / 🟦暫定 右Shift・右Alt待機=Ctrl+F
+            bindings = <&kp BACKSPACE>, <&kp RC(F)>;        // 32: BS / 🟦暫定 右Shift・右Alt待機=Ctrl+F
             mods = <(MOD_RSFT|MOD_RALT)>;
         };
 
-    // ---- 40番: 右Ctrl待機=ESC / 右Shift待機=F8 / 右Alt待機=Ctrl+F / それ以外はEnter(長押しNUMBER) ----
+    // ---- 41番: 右Ctrl待機=ESC / 右Shift待機=F8 / 右Alt待機=Ctrl+F / それ以外はEnter(長押しNUMBER) ----
         mm_enter: mm_enter {
             compatible = "zmk,behavior-mod-morph";
             label = "MM_ENTER";
             #binding-cells = <0>;
-            bindings = <&mm_enter_rs>, <&kp ESC>;           // 40: 右Ctrl待機=ESC / それ以外は内側1へ
+            bindings = <&mm_enter_rs>, <&kp ESC>;           // 41: 右Ctrl待機=ESC / それ以外は内側1へ
             mods = <(MOD_RCTL)>;
         };
 
@@ -906,7 +907,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_ENTER_RS";
             #binding-cells = <0>;
-            bindings = <&mm_enter_ra>, <&kp F8>;            // 40: 右Shift待機=F8 / それ以外は内側2へ
+            bindings = <&mm_enter_ra>, <&kp F8>;            // 41: 右Shift待機=F8 / それ以外は内側2へ
             mods = <(MOD_RSFT)>;
         };
 
@@ -914,12 +915,12 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_ENTER_RA";
             #binding-cells = <0>;
-            bindings = <&ht_to L_NUMBER ENTER>, <&kp RC(F)>; // 40: Enter(長押しNUMBER) / 右Alt待機=🟦暫定 Ctrl+F
+            bindings = <&ht_to L_NUMBER ENTER>, <&kp RC(F)>; // 41: Enter(長押しNUMBER) / 右Alt待機=🟦暫定 Ctrl+F
             mods = <(MOD_RALT)>;
         };
 
     // ======================================================================
-    // C. combo(16+は行)用: 右Ctrl(sticky)待機中は半濁点(ぱ行)、なければ濁点(ば行)
+    // C. combo(20+は行)用: 右Ctrl(sticky)待機中は半濁点(ぱ行)、なければ濁点(ば行)
     //    ※ひ・へ(い段・え段)用。ば・ぶ・ぼは G セクションの mm_ba / mm_bu / mm_bo を使う
     // ======================================================================
 
@@ -927,7 +928,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_BI";
             #binding-cells = <0>;
-            bindings = <&dkt V>, <&hdk V>;                  // 16+19+40 ひ: び / 右Ctrl待機=ぴ
+            bindings = <&dkt V>, <&hdk V>;                  // 20+19+41 ひ: び / 右Ctrl待機=ぴ
             mods = <(MOD_RCTL)>;
         };
 
@@ -935,7 +936,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_BE";
             #binding-cells = <0>;
-            bindings = <&dkt EQUAL>, <&hdk EQUAL>;          // 16+19+41 へ: べ / 右Ctrl待機=ぺ
+            bindings = <&dkt EQUAL>, <&hdk EQUAL>;          // 20+19+40 へ: べ / 右Ctrl待機=ぺ
             mods = <(MOD_RCTL)>;
         };
 
@@ -1003,13 +1004,12 @@
     // E. 拗音(2): 行キー+う段・お段キーのcombo用 → 既存の清音comboから呼ぶ
     //    右Shift(sticky)待機中は拗音、なければ元の清音(く・こ ほか)
     //    ※う段(ゅ)・お段(ょ)の位置は「50音」combo(上部)を参照
-    //      上段・中段の行: ゅ=行キーの右隣 / ょ=右斜め下 ／ 下段(ま・ら行): ゅ=右斜め上 / ょ=右隣
     // ======================================================================
         mm_kyu: mm_kyu {
             compatible = "zmk,behavior-mod-morph";
             label = "MM_KYU";
             #binding-cells = <0>;
-            bindings = <&kp H>, <&yoon G SM_YU>;            // 6+7: く / 右Shift待機=きゅ
+            bindings = <&kp H>, <&yoon G SM_YU>;            // 6+5: く / 右Shift待機=きゅ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1017,7 +1017,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_KYO";
             #binding-cells = <0>;
-            bindings = <&kp B>, <&yoon G SM_YO>;            // 6+19: こ / 右Shift待機=きょ
+            bindings = <&kp B>, <&yoon G SM_YO>;            // 6+17: こ / 右Shift待機=きょ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1025,7 +1025,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_SYU";
             #binding-cells = <0>;
-            bindings = <&kp R>, <&yoon D SM_YU>;            // 7+8: す / 右Shift待機=しゅ
+            bindings = <&kp R>, <&yoon D SM_YU>;            // 7+6: す / 右Shift待機=しゅ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1033,7 +1033,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_SYO";
             #binding-cells = <0>;
-            bindings = <&kp C>, <&yoon D SM_YO>;            // 7+20: そ / 右Shift待機=しょ
+            bindings = <&kp C>, <&yoon D SM_YO>;            // 7+18: そ / 右Shift待機=しょ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1041,7 +1041,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_TYU";
             #binding-cells = <0>;
-            bindings = <&kp Z>, <&yoon A SM_YU>;            // 17+18: つ / 右Shift待機=ちゅ
+            bindings = <&kp Z>, <&yoon A SM_YU>;            // 17+16: つ / 右Shift待機=ちゅ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1049,7 +1049,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_TYO";
             #binding-cells = <0>;
-            bindings = <&kp S>, <&yoon A SM_YO>;            // 17+30: と / 右Shift待機=ちょ
+            bindings = <&kp S>, <&yoon A SM_YO>;            // 17+28: と / 右Shift待機=ちょ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1057,7 +1057,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_NYU";
             #binding-cells = <0>;
-            bindings = <&kp N1>, <&yoon I SM_YU>;           // 18+19: ぬ / 右Shift待機=にゅ
+            bindings = <&kp N1>, <&yoon I SM_YU>;           // 18+17: ぬ / 右Shift待機=にゅ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1065,7 +1065,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_NYO";
             #binding-cells = <0>;
-            bindings = <&kp K>, <&yoon I SM_YO>;            // 18+31: の / 右Shift待機=にょ
+            bindings = <&kp K>, <&yoon I SM_YO>;            // 18+29: の / 右Shift待機=にょ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1073,7 +1073,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_HYU";
             #binding-cells = <0>;
-            bindings = <&kp N2>, <&yoon V SM_YU>;           // 19+20: ふ / 右Shift待機=ひゅ
+            bindings = <&kp N2>, <&yoon V SM_YU>;           // 19+18: ふ / 右Shift待機=ひゅ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1081,7 +1081,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_HYO";
             #binding-cells = <0>;
-            bindings = <&kp MINUS>, <&yoon V SM_YO>;        // 19+32: ほ / 右Shift待機=ひょ
+            bindings = <&kp MINUS>, <&yoon V SM_YO>;        // 19+30: ほ / 右Shift待機=ひょ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1089,7 +1089,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_MYU";
             #binding-cells = <0>;
-            bindings = <&kp NON_US_HASH>, <&yoon N SM_YU>;  // 29+18: む / 右Shift待機=みゅ
+            bindings = <&kp NON_US_HASH>, <&yoon N SM_YU>;  // 29+16: む / 右Shift待機=みゅ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1097,7 +1097,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_MYO";
             #binding-cells = <0>;
-            bindings = <&kp M>, <&yoon N SM_YO>;            // 29+30: も / 右Shift待機=みょ
+            bindings = <&kp M>, <&yoon N SM_YO>;            // 29+28: も / 右Shift待機=みょ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1105,7 +1105,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_RYU";
             #binding-cells = <0>;
-            bindings = <&kp PERIOD>, <&yoon L SM_YU>;       // 31+20: る / 右Shift待機=りゅ
+            bindings = <&kp PERIOD>, <&yoon L SM_YU>;       // 31+18: る / 右Shift待機=りゅ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1113,12 +1113,12 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_RYO";
             #binding-cells = <0>;
-            bindings = <&kp INT1>, <&yoon L SM_YO>;         // 31+32: ろ / 右Shift待機=りょ
+            bindings = <&kp INT1>, <&yoon L SM_YO>;         // 31+30: ろ / 右Shift待機=りょ
             mods = <(MOD_RSFT)>;
         };
 
     // ======================================================================
-    // F. 濁音拗音: ん(16番)+行キー[+う段・お段キー]のcombo用（が・ざ・だ行）
+    // F. 濁音拗音: ん(20番)+行キー[+う段・お段キー]のcombo用（が・ざ・だ行）
     //    右Shift(sticky)待機中は濁音拗音、なければ元の濁音
     //    ※う段(ゅ)・お段(ょ)の位置は清音comboと同じ（上部「50音」combo参照）
     // ======================================================================
@@ -1126,7 +1126,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_GYA";
             #binding-cells = <0>;
-            bindings = <&dkt T>, <&yoon_dk G SM_YA>;        // 16+6: が / 右Shift待機=ぎゃ
+            bindings = <&dkt T>, <&yoon_dk G SM_YA>;        // 20+6: が / 右Shift待機=ぎゃ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1134,7 +1134,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_GYU";
             #binding-cells = <0>;
-            bindings = <&dkt H>, <&yoon_dk G SM_YU>;        // 16+6+7: ぐ / 右Shift待機=ぎゅ
+            bindings = <&dkt H>, <&yoon_dk G SM_YU>;        // 20+6+5: ぐ / 右Shift待機=ぎゅ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1142,7 +1142,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_GYO";
             #binding-cells = <0>;
-            bindings = <&dkt B>, <&yoon_dk G SM_YO>;        // 16+6+19: ご / 右Shift待機=ぎょ
+            bindings = <&dkt B>, <&yoon_dk G SM_YO>;        // 20+6+17: ご / 右Shift待機=ぎょ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1150,7 +1150,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_ZYA";
             #binding-cells = <0>;
-            bindings = <&dkt X>, <&yoon_dk D SM_YA>;        // 16+7: ざ / 右Shift待機=じゃ
+            bindings = <&dkt X>, <&yoon_dk D SM_YA>;        // 20+7: ざ / 右Shift待機=じゃ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1158,7 +1158,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_ZYU";
             #binding-cells = <0>;
-            bindings = <&dkt R>, <&yoon_dk D SM_YU>;        // 16+7+8: ず / 右Shift待機=じゅ
+            bindings = <&dkt R>, <&yoon_dk D SM_YU>;        // 20+7+6: ず / 右Shift待機=じゅ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1166,7 +1166,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_ZYO";
             #binding-cells = <0>;
-            bindings = <&dkt C>, <&yoon_dk D SM_YO>;        // 16+7+20: ぞ / 右Shift待機=じょ
+            bindings = <&dkt C>, <&yoon_dk D SM_YO>;        // 20+7+18: ぞ / 右Shift待機=じょ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1174,7 +1174,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_DYA";
             #binding-cells = <0>;
-            bindings = <&dkt Q>, <&yoon_dk A SM_YA>;        // 16+17: だ / 右Shift待機=ぢゃ
+            bindings = <&dkt Q>, <&yoon_dk A SM_YA>;        // 20+17: だ / 右Shift待機=ぢゃ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1182,7 +1182,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_DYU";
             #binding-cells = <0>;
-            bindings = <&dkt Z>, <&yoon_dk A SM_YU>;        // 16+17+18: づ / 右Shift待機=ぢゅ
+            bindings = <&dkt Z>, <&yoon_dk A SM_YU>;        // 20+17+16: づ / 右Shift待機=ぢゅ
             mods = <(MOD_RSFT)>;
         };
 
@@ -1190,12 +1190,12 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_DYO";
             #binding-cells = <0>;
-            bindings = <&dkt S>, <&yoon_dk A SM_YO>;        // 16+17+30: ど / 右Shift待機=ぢょ
+            bindings = <&dkt S>, <&yoon_dk A SM_YO>;        // 20+17+28: ど / 右Shift待機=ぢょ
             mods = <(MOD_RSFT)>;
         };
 
     // ======================================================================
-    // G. ば行・ぱ行・びゃ行・ぴゃ行: ん(16番)+は(19番)[+う段・お段キー]のcombo用
+    // G. ば行・ぱ行・びゃ行・ぴゃ行: ん(20番)+は(19番)[+う段・お段キー]のcombo用
     //    ※mm_bi / mm_be は C セクション。ここは ば・ぶ・ぼ系(mm_ba / mm_bu / mm_bo)
     //    入口(mm_b*)=右Ctrl判定 → 内側(mm_rs_*)=右Shift判定
     //    なし=ば行 / 右Shift=びゃ行 / 右Ctrl=ぱ行 / 右Ctrl→右Shift=ぴゃ行
@@ -1204,7 +1204,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_BA";
             #binding-cells = <0>;
-            bindings = <&mm_rs_ba>, <&mm_rs_pa>;            // 16+19: 右Ctrl待機なし=内側(ば系) / あり=内側(ぱ系)
+            bindings = <&mm_rs_ba>, <&mm_rs_pa>;            // 20+19: 右Ctrl待機なし=内側(ば系) / あり=内側(ぱ系)
             mods = <(MOD_RCTL)>;                            // keep-modsなし → 右Ctrlを外して出力
         };
 
@@ -1212,7 +1212,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_BU";
             #binding-cells = <0>;
-            bindings = <&mm_rs_bu>, <&mm_rs_pu>;            // 16+19+20: 右Ctrl待機なし=内側(ぶ系) / あり=内側(ぷ系)
+            bindings = <&mm_rs_bu>, <&mm_rs_pu>;            // 20+19+18: 右Ctrl待機なし=内側(ぶ系) / あり=内側(ぷ系)
             mods = <(MOD_RCTL)>;
         };
 
@@ -1220,7 +1220,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_BO";
             #binding-cells = <0>;
-            bindings = <&mm_rs_bo>, <&mm_rs_po>;            // 16+19+32: 右Ctrl待機なし=内側(ぼ系) / あり=内側(ぽ系)
+            bindings = <&mm_rs_bo>, <&mm_rs_po>;            // 20+19+30: 右Ctrl待機なし=内側(ぼ系) / あり=内側(ぽ系)
             mods = <(MOD_RCTL)>;
         };
 
@@ -1277,7 +1277,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_PYA";
             #binding-cells = <0>;
-            bindings = <&yoon_hd V SM_YA>, <&yoon_hd V SM_YA>;  // 16+19: 右Ctrl→右Shift待機=ぴゃ
+            bindings = <&yoon_hd V SM_YA>, <&yoon_hd V SM_YA>;  // 20+19: 右Ctrl→右Shift待機=ぴゃ
             mods = <(MOD_RCTL|MOD_RSFT)>;                       // 両方マスク
         };
 
@@ -1285,7 +1285,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_PYU";
             #binding-cells = <0>;
-            bindings = <&yoon_hd V SM_YU>, <&yoon_hd V SM_YU>;  // 16+19+20: 右Ctrl→右Shift待機=ぴゅ
+            bindings = <&yoon_hd V SM_YU>, <&yoon_hd V SM_YU>;  // 20+19+18: 右Ctrl→右Shift待機=ぴゅ
             mods = <(MOD_RCTL|MOD_RSFT)>;
         };
 
@@ -1293,18 +1293,18 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_PYO";
             #binding-cells = <0>;
-            bindings = <&yoon_hd V SM_YO>, <&yoon_hd V SM_YO>;  // 16+19+32: 右Ctrl→右Shift待機=ぴょ
+            bindings = <&yoon_hd V SM_YO>, <&yoon_hd V SM_YO>;  // 20+19+30: 右Ctrl→右Shift待機=ぴょ
             mods = <(MOD_RCTL|MOD_RSFT)>;
         };
 
 
-        // ---- 41番: 右Ctrl・右Alt待機=Ctrl+F / 右Shift待機=全角スペース / それ以外はSpace(長押しQWERTY_RIGHT) ----
+        // ---- 40番: 右Ctrl・右Alt待機=Ctrl+F / 右Shift待機=全角スペース / それ以外はSpace(長押しQWERTY_RIGHT) ----
         //      判定順: 右Ctrl・右Alt待機 → Ctrl+F / 右Shift待機 → Shift+Space / なし → Space
         mm_space: mm_space {
             compatible = "zmk,behavior-mod-morph";
             label = "MM_SPACE";
             #binding-cells = <0>;
-            bindings = <&mm_space_rs>, <&kp RC(F)>;             // 41: 右Ctrl・右Alt待機=🟦暫定 Ctrl+F / それ以外は内側へ
+            bindings = <&mm_space_rs>, <&kp RC(F)>;             // 40: 右Ctrl・右Alt待機=🟦暫定 Ctrl+F / それ以外は内側へ
             mods = <(MOD_RCTL|MOD_RALT)>;                       // keep-modsなし → 待機中の修飾キーを外してCtrl+Fだけ出す
         };
 
@@ -1312,7 +1312,7 @@
             compatible = "zmk,behavior-mod-morph";
             label = "MM_SPACE_RS";
             #binding-cells = <0>;
-            bindings = <&ht_to L_QWERTY_RIGHT SPACE>, <&kp LS(SPACE)>;  // 41: Space(長押しQWERTY_RIGHT) / 右Shift待機=Shift+Space(全角スペース)
+            bindings = <&ht_to L_QWERTY_RIGHT SPACE>, <&kp LS(SPACE)>;  // 40: Space(長押しQWERTY_RIGHT) / 右Shift待機=Shift+Space(全角スペース)
             mods = <(MOD_RSFT)>;                                // keep-modsなし → 右Shiftを外してShift+Spaceだけ出す
         };
 
@@ -1329,10 +1329,10 @@
 
         COFFEE {         // Layer 0
             bindings = <
-&to L_BT_SETTING  &trans  &trans  &trans  &trans                           &kp N3     &mm_kya  &mm_sya  &kp INT3       &ht_sk LANG1 LSHFT
-&trans            &trans  &trans  &trans  &trans  &trans        &kp Y      &mm_tya    &mm_nya  &mm_hya  &kp RS(COMMA)  &sk RCTRL
-&trans            &trans  &trans  &trans  &trans  &trans        &mm_bs     &mm_mya    &kp N7   &mm_rya  &kp RS(DOT)    &sk RSHFT
-&to L_MOUSE       &trans  &trans  &trans  &trans  &trans        &mm_enter  &mm_space                                   &sk RALT
+&to L_BT_SETTING  &trans  &trans  &trans  &trans                               &kp N3     &mm_kya  &mm_sya  &kp INT3  &ht_sk LANG1 LSHFT
+&trans            &trans  &trans  &trans  &trans  &trans        &kp RS(COMMA)  &mm_tya    &mm_nya  &mm_hya  &kp Y     &sk RCTRL
+&trans            &trans  &trans  &trans  &trans  &trans        &kp RS(DOT)    &mm_mya    &kp N7   &mm_rya  &mm_bs    &sk RSHFT
+&to L_MOUSE       &trans  &trans  &trans  &trans  &trans        &mm_space      &mm_enter                              &sk RALT
             >;
 
             sensor-bindings = <&ROTATE SCRL_DOWN SCRL_UP>;
@@ -1387,10 +1387,10 @@
 
         TRACKBALL {      // Layer 6
             bindings = <
-&trans  &trans  &trans  &trans  &trans                               &kp LC(LS(TAB))  &mkp MCLK     &kp LC(TAB)  &none  &none
-&trans  &trans  &trans  &trans  &trans  &trans        &none          &mkp LCLK        &mo L_SCROLL  &mkp RCLK    &none  &sk RCTRL
-&trans  &trans  &trans  &trans  &trans  &trans        &kp BACKSPACE  &mkp MB4         &kp LC(W)     &mkp MB5     &none  &sk RSHFT
-&trans  &trans  &trans  &trans  &trans  &trans        &kp ENTER      &kp SPACE                                          &to_coffee
+&trans  &trans  &trans  &trans  &trans                           &kp LC(LS(TAB))  &mkp MCLK     &kp LC(TAB)  &none          &none
+&trans  &trans  &trans  &trans  &trans  &trans        &none      &mkp LCLK        &mo L_SCROLL  &mkp RCLK    &none          &sk RCTRL
+&trans  &trans  &trans  &trans  &trans  &trans        &none      &mkp MB4         &kp LC(W)     &mkp MB5     &kp BACKSPACE  &sk RSHFT
+&trans  &trans  &trans  &trans  &trans  &trans        &kp SPACE  &kp ENTER                                                  &to_coffee
             >;
         };
 
