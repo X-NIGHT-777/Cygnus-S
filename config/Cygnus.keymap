@@ -490,13 +490,13 @@
     // ---- ！･？：ん(16) ----
         combo_exclam {
             timeout-ms    = <50>;
-            key-positions = <16 17>;            // 16 + 17 → ！（全角英数経由）
+            key-positions = <16 20>;            // 16 + 20 → ！（全角英数経由）
             bindings      = <&exclam_full>;
             layers        = <L_COFFEE>;
         };
         combo_question {
             timeout-ms    = <50>;
-            key-positions = <16 29>;            // 16 + 29 → ？（全角英数経由）
+            key-positions = <16 32>;            // 16 + 32 → ？（全角英数経由）
             bindings      = <&question_full>;
             layers        = <L_COFFEE>;
         };
