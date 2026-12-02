@@ -490,13 +490,13 @@
     // ---- ！･？：ん(16) ----
         combo_exclam {
             timeout-ms    = <50>;
-            key-positions = <16 20>;            // 16 + 20 → ！（全角英数経由）
+            key-positions = <16 17>;            // 16 + 17 → ！（全角英数経由）
             bindings      = <&exclam_full>;
             layers        = <L_COFFEE>;
         };
         combo_question {
             timeout-ms    = <50>;
-            key-positions = <16 32>;            // 16 + 32 → ？（全角英数経由）
+            key-positions = <16 29>;            // 16 + 29 → ？（全角英数経由）
             bindings      = <&question_full>;
             layers        = <L_COFFEE>;
         };
@@ -507,25 +507,25 @@
             timeout-ms    = <50>;
             key-positions = <28 40>;            // 28 + 40 → ← (長押し: Home) / 右Ctrl待機: Ctrl+C ほか
             bindings      = <&mm_cursor_left>;
-            layers        = <L_COFFEE L_TRACKBALL>;
+            layers        = <L_COFFEE L_QWERTY_RIGHT L_QWERTY_LEFT L_NUMBER L_TRACKBALL>;
         };
         combo_cursor_right {
             timeout-ms    = <50>;
             key-positions = <28 41>;            // 28 + 41 → → (長押し: End) / 右Ctrl待機: Ctrl+V ほか
             bindings      = <&mm_cursor_right>;
-            layers        = <L_COFFEE L_TRACKBALL>;
+            layers        = <L_COFFEE L_QWERTY_RIGHT L_QWERTY_LEFT L_NUMBER L_TRACKBALL>;
         };
         combo_cursor_up {
             timeout-ms    = <50>;
             key-positions = <28 20>;            // 28 + 20 → ↑ (長押し: Ctrl+Z) / 右Ctrl待機: Ctrl+X ほか
             bindings      = <&mm_cursor_up>;
-            layers        = <L_COFFEE L_TRACKBALL>;
+            layers        = <L_COFFEE L_QWERTY_RIGHT L_QWERTY_LEFT L_NUMBER L_TRACKBALL>;
         };
         combo_cursor_down {
             timeout-ms    = <50>;
             key-positions = <28 32>;            // 28 + 32 → ↓ (長押し: Ctrl+A) / 右Ctrl待機: Win+V ほか
             bindings      = <&mm_cursor_down>;
-            layers        = <L_COFFEE L_TRACKBALL>;
+            layers        = <L_COFFEE L_QWERTY_RIGHT L_QWERTY_LEFT L_NUMBER L_TRACKBALL>;
         };
 
     };
