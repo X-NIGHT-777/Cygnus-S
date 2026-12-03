@@ -508,25 +508,25 @@
             timeout-ms    = <50>;
             key-positions = <32 40>;            // 32 + 40 → ← (長押し: Home) / 右Ctrl待機: Ctrl+C ほか
             bindings      = <&mm_cursor_left>;
-            layers        = <L_COFFEE L_TRACKBALL>;
+            layers        = <L_COFFEE L_QWERTY_RIGHT L_QWERTY_LEFT L_NUMBER L_TRACKBALL>;
         };
         combo_cursor_right {
             timeout-ms    = <50>;
             key-positions = <32 41>;            // 32 + 41 → → (長押し: End) / 右Ctrl待機: Ctrl+V ほか
             bindings      = <&mm_cursor_right>;
-            layers        = <L_COFFEE L_TRACKBALL>;
+            layers        = <L_COFFEE L_QWERTY_RIGHT L_QWERTY_LEFT L_NUMBER L_TRACKBALL>;
         };
         combo_cursor_up {
             timeout-ms    = <50>;
             key-positions = <32 16>;            // 32 + 16 → ↑ (長押し: Ctrl+Z) / 右Ctrl待機: Ctrl+X ほか
             bindings      = <&mm_cursor_up>;
-            layers        = <L_COFFEE L_TRACKBALL>;
+            layers        = <L_COFFEE L_QWERTY_RIGHT L_QWERTY_LEFT L_NUMBER L_TRACKBALL>;
         };
         combo_cursor_down {
             timeout-ms    = <50>;
             key-positions = <32 28>;            // 32 + 28 → ↓ (長押し: Ctrl+A) / 右Ctrl待機: Win+V ほか
             bindings      = <&mm_cursor_down>;
-            layers        = <L_COFFEE L_TRACKBALL>;
+            layers        = <L_COFFEE L_QWERTY_RIGHT L_QWERTY_LEFT L_NUMBER L_TRACKBALL>;
         };
 
     };
@@ -1340,28 +1340,28 @@
 
         QWERTY_RIGHT {   // Layer 1
             bindings = <
-&trans  &trans  &trans  &trans  &trans                                    &kp U      &kp I      &kp O       &kp P             &kp Y
-&trans  &trans  &trans  &trans  &trans  &trans        &kp H               &kp J      &kp K      &kp L       &none             &kp RCTRL
-&none   &trans  &trans  &trans  &trans  &trans        &ht_kp BACKSPACE N  &kp M      &kp COMMA  &kp PERIOD  &kp LEFT_BRACKET  &kp RSHFT
-&trans  &trans  &trans  &trans  &trans  &trans        &to L_QWERTY_LEFT   &kp SPACE                                           &to_coffee
+&trans  &trans  &trans  &trans  &trans                                   &kp U  &kp I      &kp O       &kp P             &kp Y
+&trans  &trans  &trans  &trans  &trans  &trans        &kp H              &kp J  &kp K      &kp L       &kp LEFT_BRACKET  &kp RCTRL
+&none   &trans  &trans  &trans  &trans  &trans        &kp N              &kp M  &kp COMMA  &kp PERIOD  &kp BACKSPACE     &kp RSHFT
+&trans  &trans  &trans  &trans  &trans  &trans        &to L_QWERTY_LEFT  &none                                           &to_coffee
             >;
         };
 
         QWERTY_LEFT {    // Layer 2
             bindings = <
-&trans  &trans  &trans  &trans  &trans                                    &kp R      &kp E  &kp W  &kp Q  &kp T
-&trans  &trans  &trans  &trans  &trans  &trans        &kp G               &kp F      &kp D  &kp S  &kp A  &kp RCTRL
-&none   &trans  &trans  &trans  &trans  &trans        &ht_kp BACKSPACE B  &kp V      &kp C  &kp X  &kp Z  &kp RSHFT
-&trans  &trans  &trans  &trans  &trans  &trans        &to L_QWERTY_RIGHT  &kp SPACE                       &to_coffee
+&trans  &trans  &trans  &trans  &trans                                    &kp R  &kp E  &kp W  &kp Q  &kp T
+&trans  &trans  &trans  &trans  &trans  &trans        &kp G               &kp F  &kp D  &kp S  &kp A  &kp RCTRL
+&none   &trans  &trans  &trans  &trans  &trans        &kp B               &kp V  &kp C  &kp X  &kp Z  &kp RSHFT
+&trans  &trans  &trans  &trans  &trans  &trans        &to L_QWERTY_RIGHT  &none                       &to_coffee
             >;
         };
 
         NUMBER {         // Layer 3
             bindings = <
-&trans  &trans  &trans  &trans  &trans                                      &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp NUMBER_0           &ht_kp LS(INT5) LEFT_BRACKET
+&trans  &trans  &trans  &trans  &trans                                      &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &ht_kp LS(INT1) MINUS  &ht_kp LS(INT5) LEFT_BRACKET
 &trans  &trans  &trans  &trans  &trans  &trans        &ht_kp LS(N9) LS(N8)  &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &ht_kp SLASH PERIOD    &ht_kp LS(SEMICOLON) LS(MINUS)
-&trans  &trans  &trans  &trans  &trans  &trans        &kp BACKSPACE         &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &ht_kp LS(INT1) MINUS  &ht_kp PERCENT LS(N6)
-&trans  &trans  &trans  &trans  &trans  &trans        &to L_SIMBOL          &kp SPACE                                                        &to_coffee
+&trans  &trans  &trans  &trans  &trans  &trans        &kp NUMBER_0          &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp BACKSPACE          &ht_kp PERCENT LS(N6)
+&trans  &trans  &trans  &trans  &trans  &trans        &to L_SIMBOL          &none                                                            &to_coffee
             >;
         };
 
@@ -1372,7 +1372,7 @@
 &trans  &trans  &trans  &trans  &trans                               &kp CARET         &kp AMPERSAND      &kp TILDE       &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS
 &trans  &trans  &trans  &trans  &trans  &trans        &kp PIPE       &kp EXCLAMATION   &kp AT_SIGN        &kp HASH        &kp DOLLAR            &kp PERCENT
 &trans  &trans  &trans  &trans  &trans  &trans        &kp BACKSPACE  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp LEFT_BRACE  &kp RIGHT_BRACE       &kp UNDERSCORE
-&trans  &trans  &trans  &trans  &trans  &trans        &to L_NUMBER   &kp SPACE                                                                  &to_coffee
+&trans  &trans  &trans  &trans  &trans  &trans        &to L_NUMBER   &none                                                                      &to_coffee
             >;
         };
 
@@ -1396,10 +1396,10 @@
 
         SCROLL {         // Layer 7
             bindings = <
-&trans  &trans  &trans  &trans  &trans                        &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans        &trans  &trans  &trans  &trans  &trans  &trans
-&none   &trans  &trans  &trans  &trans  &trans        &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans        &trans  &trans                          &trans
+&trans  &trans  &trans  &trans  &trans                        &trans  &trans  &trans  &trans         &trans
+&trans  &trans  &trans  &trans  &trans  &trans        &trans  &trans  &trans  &trans  &trans         &trans 
+&none   &trans  &trans  &trans  &trans  &trans        &trans  &trans  &trans  &trans  &kp BACKSPACE  &trans
+&trans  &trans  &trans  &trans  &trans  &trans        &trans  &trans                                 &trans
             >;
         };
 
