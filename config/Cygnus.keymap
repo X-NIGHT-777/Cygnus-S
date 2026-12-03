@@ -1343,7 +1343,7 @@
 &trans  &trans  &trans  &trans  &trans                                   &kp U  &kp I      &kp O       &kp P             &kp Y
 &trans  &trans  &trans  &trans  &trans  &trans        &kp H              &kp J  &kp K      &kp L       &kp LEFT_BRACKET  &kp RCTRL
 &none   &trans  &trans  &trans  &trans  &trans        &kp N              &kp M  &kp COMMA  &kp PERIOD  &kp BACKSPACE     &kp RSHFT
-&trans  &trans  &trans  &trans  &trans  &trans        &to L_QWERTY_LEFT  &none                                           &to_coffee
+&trans  &trans  &trans  &trans  &trans  &trans        &to L_QWERTY_LEFT  &kp ENTER                                       &to_coffee
             >;
         };
 
@@ -1352,7 +1352,7 @@
 &trans  &trans  &trans  &trans  &trans                                    &kp R  &kp E  &kp W  &kp Q  &kp T
 &trans  &trans  &trans  &trans  &trans  &trans        &kp G               &kp F  &kp D  &kp S  &kp A  &kp RCTRL
 &none   &trans  &trans  &trans  &trans  &trans        &kp B               &kp V  &kp C  &kp X  &kp Z  &kp RSHFT
-&trans  &trans  &trans  &trans  &trans  &trans        &to L_QWERTY_RIGHT  &none                       &to_coffee
+&trans  &trans  &trans  &trans  &trans  &trans        &to L_QWERTY_RIGHT  &kp ENTER                   &to_coffee
             >;
         };
 
@@ -1361,11 +1361,11 @@
 &trans  &trans  &trans  &trans  &trans                                      &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &ht_kp LS(INT1) MINUS  &ht_kp LS(INT5) LEFT_BRACKET
 &trans  &trans  &trans  &trans  &trans  &trans        &ht_kp LS(N9) LS(N8)  &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &ht_kp SLASH PERIOD    &ht_kp LS(SEMICOLON) LS(MINUS)
 &trans  &trans  &trans  &trans  &trans  &trans        &kp NUMBER_0          &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp BACKSPACE          &ht_kp PERCENT LS(N6)
-&trans  &trans  &trans  &trans  &trans  &trans        &to L_SIMBOL          &none                                                            &to_coffee
+&trans  &trans  &trans  &trans  &trans  &trans        &to L_SIMBOL          &kp ENTER                                                        &to_coffee
             >;
         };
 
-            // PERIOD= .｜SLASH= /｜MINUS= -｜LS(INT1)= _｜LS(N8)= (｜LS(N9)= )｜LS(MINUS)= =｜LS(SEMICOLON)= +｜LS(N6)= &｜PERCENT= %｜LEFT_BRACKET= @
+            // LS(N8)= (｜LS(N9)= )｜MINUS= -｜LS(INT1)= _｜PERIOD= .｜SLASH= /｜LEFT_BRACKET= @｜LS(MINUS)= =｜LS(SEMICOLON)= +｜LS(N6)= &｜PERCENT= %
 
         SIMBOL {         // Layer 4
             bindings = <
