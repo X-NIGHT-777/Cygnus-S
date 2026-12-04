@@ -1372,7 +1372,7 @@
 &trans  &trans  &trans  &trans  &trans                                       &kp AMPERSAND      &kp TILDE       &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &to L_NUMBER
 &trans  &trans  &trans  &trans  &trans  &trans        &kp PIPE               &kp EXCLAMATION    &kp AT_SIGN     &kp HASH              &kp DOLLAR             &kp PERCENT
 &trans  &trans  &trans  &trans  &trans  &trans        &kp LEFT_BRACKET       &kp RIGHT_BRACKET  &kp LEFT_BRACE  &kp RIGHT_BRACE       &kp BACKSPACE          &kp UNDERSCORE
-&trans  &trans  &trans  &trans  &trans  &trans        &ht_kp LS(INT5) SPACE  &kp Enter                                                                       &to_coffee
+&trans  &trans  &trans  &trans  &trans  &trans        &ht_kp LS(INT5) SPACE  &kp ENTER                                                                       &to_coffee
             >;
         };
 
